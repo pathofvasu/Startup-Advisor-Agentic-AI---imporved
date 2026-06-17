@@ -47,7 +47,7 @@ export const startupInputSchema = z.object({
 export const agentRequestSchema = z.object({
   input: startupInputSchema,
   agentId: z.string().optional(),
-  previousResults: z.record(z.unknown()).optional(),
+  previousResults: z.record(z.any()).optional(),
 })
 
 // ─── Chat ─────────────────────────────────────────────────────────────────────

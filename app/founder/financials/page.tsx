@@ -186,7 +186,10 @@ export default function FinancialsPage() {
                         border: '1px solid hsl(var(--border))',
                         borderRadius: '8px'
                       }}
-                      formatter={(value: number) => [`$${value.toLocaleString()}`, '']}
+                      formatter={(value) => {
+  const num = typeof value === "number" ? value : 0
+  return [`$${num.toLocaleString()}`, ""]
+}}
                     />
                     <Area
                       type="monotone"
@@ -238,7 +241,10 @@ export default function FinancialsPage() {
                         border: '1px solid hsl(var(--border))',
                         borderRadius: '8px'
                       }}
-                      formatter={(value: number) => [`$${value.toLocaleString()}`, 'Projected']}
+                      formatter={(value) => {
+                        const num = typeof value === "number" ? value : 0
+                        return [`$${num.toLocaleString()}`, 'Projected']
+                      }}
                     />
                     <Line
                       type="monotone"
@@ -285,7 +291,10 @@ export default function FinancialsPage() {
                         border: '1px solid hsl(var(--border))',
                         borderRadius: '8px'
                       }}
-                      formatter={(value: number) => [`$${value.toLocaleString()}`, 'Amount']}
+                      formatter={(value) => {
+                        const num = typeof value === "number" ? value : 0
+                        return [`$${num.toLocaleString()}`, 'Amount']
+                      }}
                     />
                     <Bar dataKey="amount" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                   </BarChart>

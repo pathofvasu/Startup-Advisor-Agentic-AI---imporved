@@ -163,7 +163,10 @@ export default function PortfolioPage() {
                       border: '1px solid hsl(var(--border))',
                       borderRadius: '8px'
                     }}
-                    formatter={(value: number) => [`$${value}M`, 'Value']}
+                    formatter={(value) => {
+  const num = typeof value === "number" ? value : 0
+  return [`$${num.toLocaleString()}`, ""]
+}}
                   />
                   <Line
                     type="monotone"

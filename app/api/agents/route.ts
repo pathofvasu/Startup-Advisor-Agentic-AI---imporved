@@ -53,7 +53,7 @@ async function runSingleAgent(
   const { text } = await generateText({
     model: AI_MODEL as never,
     prompt,
-    maxTokens: AI_MAX_TOKENS,
+    maxOutputTokens: AI_MAX_TOKENS,
   })
 
   return parseJsonResponse(text)

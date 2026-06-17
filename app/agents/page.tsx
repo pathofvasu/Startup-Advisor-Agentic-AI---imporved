@@ -63,12 +63,13 @@ const agentColors: Record<AgentId, string> = {
 
 type AgentStatus = 'idle' | 'running' | 'completed' | 'error'
 
-interface AgentNodeData {
+type AgentNodeData = {
   label: string
   icon: typeof Brain
   color: string
   status: AgentStatus
   description: string
+  [key: string]: unknown
 }
 
 const initialNodes: Node<AgentNodeData>[] = AGENT_ORDER.map((id, index) => ({

@@ -3,13 +3,21 @@ import { ZodSchema } from 'zod'
 import { ValidationError, handleApiError } from './errors'
 
 // ─── Request Parser ───────────────────────────────────────────────────────────
-export async function parseBody<T>(req: NextRequest, schema: ZodSchema<T>): Promise<T> {
+export async function parseBody<T>(
+  req: NextRequest,
+  schema: ZodSchema<T>
+): Promise<T> {
   try {
     const body = await req.json()
     const result = schema.safeParse(body)
 
     if (!result.success) {
-      const message = result.error.errors.map((e) => e.message).join(', ')
+      const error = result.error as any
+
+      const message = (error.issues ?? error.errors ?? [])
+        .map((e: any) => e.message)
+        .join(', ')
+
       throw new ValidationError(message)
     }
 
@@ -28,7 +36,12 @@ export function parseSearchParams<T>(
   const result = schema.safeParse(params)
 
   if (!result.success) {
-    const message = result.error.errors.map((e) => e.message).join(', ')
+    const error = result.error as any
+
+    const message = (error.issues ?? error.errors ?? [])
+      .map((e: any) => e.message)
+      .join(', ')
+
     throw new ValidationError(message)
   }
 

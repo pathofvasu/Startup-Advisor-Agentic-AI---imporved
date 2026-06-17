@@ -185,7 +185,10 @@ export default function AnalyticsPage() {
                         border: '1px solid hsl(var(--border))',
                         borderRadius: '8px'
                       }}
-                      formatter={(value: number) => [`${value}%`, '']}
+                      formatter={(value) => {
+                        const num = typeof value === "number" ? value : 0
+                        return [`${num}%`, '']
+                      }}
                     />
                   </RechartsPieChart>
                 </ResponsiveContainer>

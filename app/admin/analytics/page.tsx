@@ -234,7 +234,10 @@ export default function AdminAnalyticsPage() {
                         border: '1px solid rgba(148, 163, 184, 0.2)',
                         borderRadius: '8px'
                       }}
-                      formatter={(value: number) => [`$${value.toLocaleString()}`, '']}
+                      formatter={(value) => {
+  if (typeof value !== "number") return ["$0", ""]
+  return [`$${value.toLocaleString()}`, ""]
+}}
                     />
                     <Line type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={2} dot={{ fill: '#10b981' }} />
                     <Line type="monotone" dataKey="mrr" stroke="#7c3aed" strokeWidth={2} dot={{ fill: '#7c3aed' }} />

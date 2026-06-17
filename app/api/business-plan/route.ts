@@ -53,7 +53,7 @@ Be specific, actionable, and professional. Use real industry data and benchmarks
     const { text } = await generateText({
       model: 'anthropic/claude-sonnet-4-20250514',
       prompt,
-      maxTokens: 2500,
+      maxOutputTokens: 2500,
     })
 
     // Parse JSON response

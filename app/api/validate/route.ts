@@ -107,7 +107,7 @@ All scores should be between 0-100. Be realistic and provide actionable feedback
     const { text } = await generateText({
       model: 'anthropic/claude-sonnet-4-20250514',
       prompt,
-      maxTokens: 2000,
+      maxOutputTokens: 2000,
     })
 
     // Parse JSON response
