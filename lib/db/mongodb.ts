@@ -1,53 +1,36 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose"
 
-const MONGODB_URI = process.env.MONGODB_URI || ''
+const MONGODB_URI = process.env.MONGODB_URI
 
 if (!MONGODB_URI) {
-  console.warn('MONGODB_URI environment variable not set')
+  throw new Error("❌ MONGODB_URI is missing in .env.local")
 }
 
-interface MongooseCache {
+type MongooseCache = {
   conn: typeof mongoose | null
   promise: Promise<typeof mongoose> | null
 }
 
 declare global {
   // eslint-disable-next-line no-var
-  var mongoose: MongooseCache | undefined
+  var mongooseCache: MongooseCache | undefined
 }
 
-const cached: MongooseCache = global.mongoose || { conn: null, promise: null }
+const cached: MongooseCache =
+  global.mongooseCache || { conn: null, promise: null }
 
-if (!global.mongoose) {
-  global.mongoose = cached
-}
+global.mongooseCache = cached
 
 export async function connectDB() {
-  if (!MONGODB_URI) {
-    throw new Error('Please define the MONGODB_URI environment variable')
-  }
-
-  if (cached.conn) {
-    return cached.conn
-  }
+  if (cached.conn) return cached.conn
 
   if (!cached.promise) {
-    const opts = {
+    cached.promise = mongoose.connect(MONGODB_URI as string, {
       bufferCommands: false,
-    }
-
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      return mongoose
     })
   }
 
-  try {
-    cached.conn = await cached.promise
-  } catch (e) {
-    cached.promise = null
-    throw e
-  }
-
+  cached.conn = await cached.promise
   return cached.conn
 }
 

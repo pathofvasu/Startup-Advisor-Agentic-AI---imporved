@@ -11,6 +11,7 @@ import {
   DollarSign
 } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { ChartContainer } from '@/components/ui/chart'
 import { Badge } from '@/components/ui/badge'
 import {
   LineChart,
@@ -19,7 +20,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
   BarChart,
   Bar,
   PieChart as RechartsPieChart,
@@ -107,43 +107,41 @@ export default function AnalyticsPage() {
               <CardDescription>Deals reviewed, passed, and invested</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={dealFlowData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
-                    <YAxis stroke="hsl(var(--muted-foreground))" />
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: 'hsl(var(--card))', 
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: '8px'
-                      }}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="reviewed"
-                      stroke="hsl(var(--primary))"
-                      strokeWidth={2}
-                      name="Reviewed"
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="passed"
-                      stroke="hsl(var(--destructive))"
-                      strokeWidth={2}
-                      name="Passed"
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="invested"
-                      stroke="hsl(142 76% 36%)"
-                      strokeWidth={2}
-                      name="Invested"
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
+              <ChartContainer>
+                <LineChart data={dealFlowData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
+                  <YAxis stroke="hsl(var(--muted-foreground))" />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: 'hsl(var(--card))', 
+                      border: '1px solid hsl(var(--border))',
+                      borderRadius: '8px'
+                    }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="reviewed"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth={2}
+                    name="Reviewed"
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="passed"
+                    stroke="hsl(var(--destructive))"
+                    strokeWidth={2}
+                    name="Passed"
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="invested"
+                    stroke="hsl(142 76% 36%)"
+                    strokeWidth={2}
+                    name="Invested"
+                  />
+                </LineChart>
+              </ChartContainer>
             </CardContent>
           </Card>
         </motion.div>
@@ -163,36 +161,34 @@ export default function AnalyticsPage() {
               <CardDescription>Investment allocation breakdown</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RechartsPieChart>
-                    <Pie
-                      data={industryData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={60}
-                      outerRadius={100}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {industryData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: 'hsl(var(--card))', 
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: '8px'
-                      }}
-                      formatter={(value) => {
-                        const num = typeof value === "number" ? value : 0
-                        return [`${num}%`, '']
-                      }}
-                    />
-                  </RechartsPieChart>
-                </ResponsiveContainer>
-              </div>
+              <ChartContainer>
+                <RechartsPieChart>
+                  <Pie
+                    data={industryData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={60}
+                    outerRadius={100}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {industryData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: 'hsl(var(--card))', 
+                      border: '1px solid hsl(var(--border))',
+                      borderRadius: '8px'
+                    }}
+                    formatter={(value) => {
+                      const num = typeof value === 'number' ? value : 0
+                      return [`${num}%`, '']
+                    }}
+                  />
+                </RechartsPieChart>
+              </ChartContainer>
               <div className="mt-4 flex flex-wrap justify-center gap-4">
                 {industryData.map((item) => (
                   <div key={item.name} className="flex items-center gap-2">
@@ -226,23 +222,21 @@ export default function AnalyticsPage() {
             <CardDescription>Number of investments and total value by funding stage</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="h-[300px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={stageData} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
-                  <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
-                  <YAxis type="category" dataKey="stage" stroke="hsl(var(--muted-foreground))" width={80} />
-                  <Tooltip 
-                    contentStyle={{ 
-                      backgroundColor: 'hsl(var(--card))', 
-                      border: '1px solid hsl(var(--border))',
-                      borderRadius: '8px'
-                    }}
-                  />
-                  <Bar dataKey="count" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="# Investments" />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+            <ChartContainer>
+              <BarChart data={stageData} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
+                <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
+                <YAxis type="category" dataKey="stage" stroke="hsl(var(--muted-foreground))" width={80} />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }}
+                />
+                <Bar dataKey="count" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="# Investments" />
+              </BarChart>
+            </ChartContainer>
           </CardContent>
         </Card>
       </motion.div>

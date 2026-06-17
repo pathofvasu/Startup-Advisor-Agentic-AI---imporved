@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { ChartContainer } from '@/components/ui/chart'
 import { Badge } from '@/components/ui/badge'
 import {
   LineChart as RechartsLineChart,
@@ -164,9 +165,8 @@ export default function FinancialsPage() {
               <CardDescription>Last 6 months performance</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={revenueData}>
+              <ChartContainer>
+                <AreaChart data={revenueData}>
                     <defs>
                       <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
@@ -208,8 +208,7 @@ export default function FinancialsPage() {
                       name="Expenses"
                     />
                   </AreaChart>
-                </ResponsiveContainer>
-              </div>
+              </ChartContainer>
             </CardContent>
           </Card>
         </motion.div>
@@ -229,9 +228,8 @@ export default function FinancialsPage() {
               <CardDescription>Next 6 months forecast</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RechartsLineChart data={projectionData}>
+              <ChartContainer>
+                <RechartsLineChart data={projectionData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                     <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
                     <YAxis stroke="hsl(var(--muted-foreground))" tickFormatter={(v) => `$${v/1000}k`} />
@@ -255,8 +253,7 @@ export default function FinancialsPage() {
                       dot={{ fill: 'hsl(var(--accent))' }}
                     />
                   </RechartsLineChart>
-                </ResponsiveContainer>
-              </div>
+              </ChartContainer>
             </CardContent>
           </Card>
         </motion.div>
@@ -279,9 +276,8 @@ export default function FinancialsPage() {
               <CardDescription>Where your money goes</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[250px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={expenseBreakdown} layout="vertical">
+              <ChartContainer>
+                <BarChart data={expenseBreakdown} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
                     <XAxis type="number" stroke="hsl(var(--muted-foreground))" tickFormatter={(v) => `$${v/1000}k`} />
                     <YAxis type="category" dataKey="category" stroke="hsl(var(--muted-foreground))" width={80} />
@@ -298,8 +294,7 @@ export default function FinancialsPage() {
                     />
                     <Bar dataKey="amount" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                   </BarChart>
-                </ResponsiveContainer>
-              </div>
+              </ChartContainer>
             </CardContent>
           </Card>
         </motion.div>

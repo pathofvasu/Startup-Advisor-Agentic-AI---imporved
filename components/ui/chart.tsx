@@ -2,10 +2,8 @@
 
 import * as React from 'react'
 import * as RechartsPrimitive from 'recharts'
-import type { TooltipProps } from 'recharts'
 import { cn } from '@/lib/utils'
 
-// Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: '', dark: '.dark' } as const
 
 export type ChartConfig = {
@@ -27,14 +25,14 @@ const ChartContext = React.createContext<ChartContextProps | null>(null)
 function useChart() {
   const context = React.useContext(ChartContext)
   if (!context) {
-    throw new Error('useChart must be used within a <ChartContainer />')
+    throw new Error('useChart must be used within ChartContainer')
   }
   return context
 }
 
 /* ------------------------- CONTAINER ------------------------- */
 
-function ChartContainer({
+export function ChartContainer({
   id,
   className,
   children,
@@ -42,9 +40,7 @@ function ChartContainer({
   ...props
 }: React.ComponentProps<'div'> & {
   config: ChartConfig
-  children: React.ComponentProps<
-    typeof RechartsPrimitive.ResponsiveContainer
-  >['children']
+  children: React.ReactNode
 }) {
   const uniqueId = React.useId()
   const chartId = `chart-${id || uniqueId.replace(/:/g, '')}`
@@ -53,16 +49,11 @@ function ChartContainer({
     <ChartContext.Provider value={{ config }}>
       <div
         data-chart={chartId}
-        className={cn(
-          "flex aspect-video justify-center text-xs",
-          className
-        )}
+        className={cn('w-full h-[320px]', className)}
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>
-          {children}
-        </RechartsPrimitive.ResponsiveContainer>
+        {children}
       </div>
     </ChartContext.Provider>
   )
@@ -70,7 +61,13 @@ function ChartContainer({
 
 /* ------------------------- STYLE ------------------------- */
 
-const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+const ChartStyle = ({
+  id,
+  config,
+}: {
+  id: string
+  config: ChartConfig
+}) => {
   const colorConfig = Object.entries(config).filter(
     ([, c]) => c.theme || c.color
   )
@@ -81,8 +78,7 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
+          .map(([theme, prefix]) => `
 ${prefix} [data-chart=${id}] {
 ${colorConfig
   .map(([key, item]) => {
@@ -93,8 +89,7 @@ ${colorConfig
   .filter(Boolean)
   .join('\n')}
 }
-`
-          )
+`)
           .join('\n'),
       }}
     />
@@ -103,32 +98,24 @@ ${colorConfig
 
 /* ------------------------- TOOLTIP ------------------------- */
 
-const ChartTooltip = RechartsPrimitive.Tooltip
+export const ChartTooltip = RechartsPrimitive.Tooltip
 
-function ChartTooltipContent(props: any) {
-  const {
-    active,
-    payload,
-    label,
-    className,
-    formatter,
-  } = props
+export function ChartTooltipContent(props: any) {
+  const { active, payload, label, className, formatter } = props
 
   if (!active || !payload?.length) return null
 
   return (
-    <div className={cn("rounded-md border bg-white p-2 shadow-sm", className)}>
-      {label ? (
-        <div className="mb-1 text-xs font-medium">{label}</div>
-      ) : null}
+    <div className={cn('rounded-md border bg-white p-2 shadow-sm', className)}>
+      {label && <div className="mb-1 text-xs font-medium">{label}</div>}
 
       <div className="space-y-1">
         {payload.map((item: any, index: number) => {
           const value = item?.value
 
           const formatted =
-            typeof formatter === "function"
-              ? formatter(value, item?.name ?? "", item, index, payload)
+            typeof formatter === 'function'
+              ? formatter(value, item?.name ?? '', item, index, payload)
               : value
 
           return (
@@ -144,9 +131,7 @@ function ChartTooltipContent(props: any) {
                 <span>{item?.name}</span>
               </div>
 
-              <div className="font-medium">
-                {formatted}
-              </div>
+              <div className="font-medium">{formatted}</div>
             </div>
           )
         })}
@@ -155,19 +140,18 @@ function ChartTooltipContent(props: any) {
   )
 }
 
-
 /* ------------------------- LEGEND ------------------------- */
 
-const ChartLegend = RechartsPrimitive.Legend
+export const ChartLegend = RechartsPrimitive.Legend
 
-function ChartLegendContent({
+export function ChartLegendContent({
   className,
   payload,
-  verticalAlign = "bottom",
+  verticalAlign = 'bottom',
 }: {
   className?: string
   payload?: any[]
-  verticalAlign?: "top" | "bottom"
+  verticalAlign?: 'top' | 'bottom'
 }) {
   const { config } = useChart()
 
@@ -176,8 +160,8 @@ function ChartLegendContent({
   return (
     <div
       className={cn(
-        "flex items-center justify-center gap-4",
-        verticalAlign === "top" ? "pb-3" : "pt-3",
+        'flex items-center justify-center gap-4',
+        verticalAlign === 'top' ? 'pb-3' : 'pt-3',
         className
       )}
     >
@@ -197,15 +181,4 @@ function ChartLegendContent({
       })}
     </div>
   )
-}
-
-/* ------------------------- EXPORTS ------------------------- */
-
-export {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-  ChartStyle,
 }

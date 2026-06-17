@@ -14,6 +14,7 @@ import {
   PieChart,
 } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { ChartContainer } from '@/components/ui/chart'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   LineChart as RechartsLineChart,
@@ -178,39 +179,37 @@ export default function AdminAnalyticsPage() {
               <CardDescription>Monthly growth of users, startups, and investors</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[400px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={userGrowthData}>
-                    <defs>
-                      <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.3}/>
-                        <stop offset="95%" stopColor="#7c3aed" stopOpacity={0}/>
-                      </linearGradient>
-                      <linearGradient id="colorStartups" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
-                        <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
-                      </linearGradient>
-                      <linearGradient id="colorInvestors" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.3} />
-                    <XAxis dataKey="month" stroke="#94a3b8" />
-                    <YAxis stroke="#94a3b8" />
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: '#111a2e', 
-                        border: '1px solid rgba(148, 163, 184, 0.2)',
-                        borderRadius: '8px'
-                      }}
-                    />
-                    <Area type="monotone" dataKey="users" stroke="#7c3aed" fillOpacity={1} fill="url(#colorUsers)" />
-                    <Area type="monotone" dataKey="startups" stroke="#2563eb" fillOpacity={1} fill="url(#colorStartups)" />
-                    <Area type="monotone" dataKey="investors" stroke="#10b981" fillOpacity={1} fill="url(#colorInvestors)" />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
+              <ChartContainer>
+                <AreaChart data={userGrowthData}>
+                  <defs>
+                    <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#7c3aed" stopOpacity={0}/>
+                    </linearGradient>
+                    <linearGradient id="colorStartups" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
+                    </linearGradient>
+                    <linearGradient id="colorInvestors" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.3} />
+                  <XAxis dataKey="month" stroke="#94a3b8" />
+                  <YAxis stroke="#94a3b8" />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#111a2e', 
+                      border: '1px solid rgba(148, 163, 184, 0.2)',
+                      borderRadius: '8px'
+                    }}
+                  />
+                  <Area type="monotone" dataKey="users" stroke="#7c3aed" fillOpacity={1} fill="url(#colorUsers)" />
+                  <Area type="monotone" dataKey="startups" stroke="#2563eb" fillOpacity={1} fill="url(#colorStartups)" />
+                  <Area type="monotone" dataKey="investors" stroke="#10b981" fillOpacity={1} fill="url(#colorInvestors)" />
+                </AreaChart>
+              </ChartContainer>
             </CardContent>
           </Card>
         </TabsContent>
@@ -222,28 +221,26 @@ export default function AdminAnalyticsPage() {
               <CardDescription>Monthly revenue and MRR growth</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[400px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RechartsLineChart data={revenueData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.3} />
-                    <XAxis dataKey="month" stroke="#94a3b8" />
-                    <YAxis stroke="#94a3b8" tickFormatter={(value) => `$${value / 1000}k`} />
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: '#111a2e', 
-                        border: '1px solid rgba(148, 163, 184, 0.2)',
-                        borderRadius: '8px'
-                      }}
-                      formatter={(value) => {
+              <ChartContainer>
+                <RechartsLineChart data={revenueData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.3} />
+                  <XAxis dataKey="month" stroke="#94a3b8" />
+                  <YAxis stroke="#94a3b8" tickFormatter={(value) => `$${value / 1000}k`} />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#111a2e', 
+                      border: '1px solid rgba(148, 163, 184, 0.2)',
+                      borderRadius: '8px'
+                    }}
+                    formatter={(value) => {
   if (typeof value !== "number") return ["$0", ""]
   return [`$${value.toLocaleString()}`, ""]
 }}
-                    />
-                    <Line type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={2} dot={{ fill: '#10b981' }} />
-                    <Line type="monotone" dataKey="mrr" stroke="#7c3aed" strokeWidth={2} dot={{ fill: '#7c3aed' }} />
-                  </RechartsLineChart>
-                </ResponsiveContainer>
-              </div>
+                  />
+                  <Line type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={2} dot={{ fill: '#10b981' }} />
+                  <Line type="monotone" dataKey="mrr" stroke="#7c3aed" strokeWidth={2} dot={{ fill: '#7c3aed' }} />
+                </RechartsLineChart>
+              </ChartContainer>
             </CardContent>
           </Card>
         </TabsContent>
@@ -255,33 +252,31 @@ export default function AdminAnalyticsPage() {
               <CardDescription>Startups by industry category</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[400px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RechartsPieChart>
-                    <Pie
-                      data={industryDistribution}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={80}
-                      outerRadius={140}
-                      paddingAngle={5}
-                      dataKey="value"
-                      label={({ name, value }) => `${name}: ${value}%`}
-                    >
-                      {industryDistribution.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: '#111a2e', 
-                        border: '1px solid rgba(148, 163, 184, 0.2)',
-                        borderRadius: '8px'
-                      }}
-                    />
-                  </RechartsPieChart>
-                </ResponsiveContainer>
-              </div>
+              <ChartContainer>
+                <RechartsPieChart>
+                  <Pie
+                    data={industryDistribution}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={80}
+                    outerRadius={140}
+                    paddingAngle={5}
+                    dataKey="value"
+                    label={({ name, value }) => `${name}: ${value}%`}
+                  >
+                    {industryDistribution.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#111a2e', 
+                      border: '1px solid rgba(148, 163, 184, 0.2)',
+                      borderRadius: '8px'
+                    }}
+                  />
+                </RechartsPieChart>
+              </ChartContainer>
             </CardContent>
           </Card>
         </TabsContent>
@@ -293,23 +288,21 @@ export default function AdminAnalyticsPage() {
               <CardDescription>Number of requests per agent type</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-[400px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={agentUsageData} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.3} />
-                    <XAxis type="number" stroke="#94a3b8" />
-                    <YAxis dataKey="name" type="category" stroke="#94a3b8" width={120} />
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: '#111a2e', 
-                        border: '1px solid rgba(148, 163, 184, 0.2)',
-                        borderRadius: '8px'
-                      }}
-                    />
-                    <Bar dataKey="count" fill="#7c3aed" radius={[0, 4, 4, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+              <ChartContainer>
+                <BarChart data={agentUsageData} layout="vertical">
+                  <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.3} />
+                  <XAxis type="number" stroke="#94a3b8" />
+                  <YAxis dataKey="name" type="category" stroke="#94a3b8" width={120} />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#111a2e', 
+                      border: '1px solid rgba(148, 163, 184, 0.2)',
+                      borderRadius: '8px'
+                    }}
+                  />
+                  <Bar dataKey="count" fill="#7c3aed" radius={[0, 4, 4, 0]} />
+                </BarChart>
+              </ChartContainer>
             </CardContent>
           </Card>
         </TabsContent>
